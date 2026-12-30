@@ -5,7 +5,11 @@ export interface WhisperrChannel {
   type: string;
   /** The address/token for the channel (email address, phone, push token). */
   address: string;
-  /** Whether the user has opted in to this channel. Defaults to true. */
+  /**
+   * Whether the user has opted in to this channel. Defaults to true, except for
+   * "sms": an SMS channel without a value is sent without consent. The server
+   * then keeps a new number pending and keeps the stored consent of a known one.
+   */
   optedIn?: boolean;
   /** Whether the address is verified. */
   verified?: boolean;
@@ -16,7 +20,10 @@ export interface IdentifyParams {
   traits?: Record<string, unknown>;
   /** Convenience: expands to an opted-in email channel. */
   email?: string;
-  /** Convenience: expands to an opted-in SMS channel. */
+  /**
+   * Convenience: expands to an SMS channel without consent. To record consent,
+   * use `channels` with an explicit `optedIn`.
+   */
   phone?: string;
   /** Convenience: expands to an opted-in push channel. */
   pushToken?: string;

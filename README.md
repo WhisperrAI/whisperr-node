@@ -24,6 +24,14 @@ whisperr.track("user_8842", "payment_failed", { amount_cents: 4900, reason: "car
 // who agreed to email, according to your own records.
 whisperr.identify("user_8842", { email: "ada@example.com", traits: { plan: "pro" } });
 
+// SMS consent is always explicit. The phone shortcut sends the number without
+// consent. To record consent, pass optedIn in channels. Send true only for a
+// user who agreed to SMS. A non-empty channels array overrides the
+// email, phone and pushToken shortcuts, so list every channel there.
+whisperr.identify("user_8842", {
+  channels: [{ type: "sms", address: "+15551234567", optedIn: true }],
+});
+
 // Deliver everything before the process exits:
 await whisperr.shutdown();
 ```
@@ -93,7 +101,7 @@ Every event carries these keys in `context`:
 | Key | Value |
 |---|---|
 | `sdk_name` | `whisperr-node` |
-| `sdk_version` | The SDK version, for example `0.2.0` |
+| `sdk_version` | The SDK version, for example `0.3.0` |
 | `app_version` | The `appVersion` option. Not set: no key. |
 
 A key that you pass in the `context` argument of `track()` wins over the SDK
