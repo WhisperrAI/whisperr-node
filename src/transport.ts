@@ -33,11 +33,11 @@ export function parseRetryAfter(value: string | null | undefined, now = Date.now
 
 /**
  * The consent to send when the caller gives none. SMS consent must be explicit,
- * so SMS has no default. The server ignores case and spaces in the channel name;
- * this check does the same.
+ * so SMS has no default. The server ignores case and outer Unicode white space
+ * in the channel name; this check does the same (`\s` would miss U+0085).
  */
 function defaultOptedIn(channelType: string): true | undefined {
-  return /^\s*sms\s*$/i.test(channelType) ? undefined : true;
+  return /^\p{White_Space}*sms\p{White_Space}*$/iu.test(channelType) ? undefined : true;
 }
 
 /**

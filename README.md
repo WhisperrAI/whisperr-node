@@ -26,8 +26,8 @@ whisperr.identify("user_8842", { email: "ada@example.com", traits: { plan: "pro"
 
 // SMS consent is always explicit. The phone shortcut sends the number without
 // consent. To record consent, pass optedIn in channels. Send true only for a
-// user who agreed to SMS. When you pass channels, the email, phone and
-// pushToken shortcuts are ignored, so list every channel there.
+// user who agreed to SMS. A non-empty channels array overrides the
+// email, phone and pushToken shortcuts, so list every channel there.
 whisperr.identify("user_8842", {
   channels: [{ type: "sms", address: "+15551234567", optedIn: true }],
 });

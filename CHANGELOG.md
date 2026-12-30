@@ -9,8 +9,8 @@
   already knows keeps its stored consent.
 - To record SMS consent, pass `optedIn` in `channels`:
   `{ type: "sms", address, optedIn: true }`. An explicit `true` or `false` is
-  sent as before. `channels` replaces the `email`, `phone` and `pushToken`
-  shortcuts, so list every channel there.
+  sent as before. A non-empty `channels` array overrides the `email`,
+  `phone` and `pushToken` shortcuts, so list every channel there.
 - The email and push defaults did not change.
 
 ## 0.2.0 - 2026-10-12

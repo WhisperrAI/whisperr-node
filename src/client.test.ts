@@ -90,6 +90,7 @@ describe("WhisperrClient", () => {
   it.each([
     ["sms without consent", { type: "sms" }, {}],
     ["sms in another case, without consent", { type: " SMS " }, {}],
+    ["sms in Unicode white space, without consent", { type: "\u0085SMS\u0085" }, {}],
     ["sms with explicit true", { type: "sms", optedIn: true }, { opted_in: true }],
     ["sms with explicit false", { type: "sms", optedIn: false }, { opted_in: false }],
     ["email without consent", { type: "email" }, { opted_in: true }],
