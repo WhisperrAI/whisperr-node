@@ -73,6 +73,40 @@ describe("WhisperrClient", () => {
     expect(call.body.channels).toEqual([{ channel: "email", address: "a@b.com", opted_in: true }]);
   });
 
+  it("sends the phone shortcut without consent and keeps the email and push defaults", async () => {
+    const m = mockFetch();
+    const w = client(m.fn);
+
+    w.identify("user_8842", { email: "a@b.com", phone: "+15551234567", pushToken: "tok_1" });
+    await w.flush();
+
+    expect(m.calls[0]!.body.channels).toEqual([
+      { channel: "email", address: "a@b.com", opted_in: true },
+      { channel: "sms", address: "+15551234567" },
+      { channel: "push", address: "tok_1", opted_in: true },
+    ]);
+  });
+
+  it.each([
+    ["sms without consent", { type: "sms" }, {}],
+    ["sms in another case, without consent", { type: " SMS " }, {}],
+    ["sms with explicit true", { type: "sms", optedIn: true }, { opted_in: true }],
+    ["sms with explicit false", { type: "sms", optedIn: false }, { opted_in: false }],
+    ["email without consent", { type: "email" }, { opted_in: true }],
+    ["email with explicit false", { type: "email", optedIn: false }, { opted_in: false }],
+    ["push without consent", { type: "push" }, { opted_in: true }],
+  ])("serializes consent for a channel entry: %s", async (_name, channel, consent) => {
+    const m = mockFetch();
+    const w = client(m.fn);
+
+    w.identify("user_8842", { channels: [{ ...channel, address: "addr_1" }] });
+    await w.flush();
+
+    expect(m.calls[0]!.body.channels).toEqual([
+      { channel: channel.type, address: "addr_1", ...consent },
+    ]);
+  });
+
   it("requires a user id and event type on track", async () => {
     const m = mockFetch();
     const w = client(m.fn);

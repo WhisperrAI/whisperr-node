@@ -32,6 +32,15 @@ export function parseRetryAfter(value: string | null | undefined, now = Date.now
 }
 
 /**
+ * The consent to send when the caller gives none. SMS consent must be explicit,
+ * so SMS has no default. The server ignores case and spaces in the channel name;
+ * this check does the same.
+ */
+function defaultOptedIn(channelType: string): true | undefined {
+  return /^\s*sms\s*$/i.test(channelType) ? undefined : true;
+}
+
+/**
  * Network transport for the Whisperr ingestion API. Mirrors the wire contract
  * of the browser SDK: events post to /v1/events/batch, identities to
  * /v1/identify, authenticated with the X-API-Key header. Result classification
@@ -77,12 +86,15 @@ export class Transport {
     if (op.traits && Object.keys(op.traits).length) body.traits = op.traits;
     if (op.preferredChannel) body.preferred_channel = op.preferredChannel;
     if (op.channels && op.channels.length) {
-      body.channels = op.channels.map((c) => ({
-        channel: c.type,
-        address: c.address,
-        opted_in: c.optedIn ?? true,
-        ...(c.verified !== undefined ? { verified: c.verified } : {}),
-      }));
+      body.channels = op.channels.map((c) => {
+        const optedIn = c.optedIn ?? defaultOptedIn(c.type);
+        return {
+          channel: c.type,
+          address: c.address,
+          ...(optedIn !== undefined ? { opted_in: optedIn } : {}),
+          ...(c.verified !== undefined ? { verified: c.verified } : {}),
+        };
+      });
     }
     return this.post("/v1/identify", body);
   }

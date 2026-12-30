@@ -228,7 +228,7 @@ function buildChannels(params: IdentifyParams): WhisperrChannel[] | undefined {
   if (params.channels && params.channels.length) return params.channels;
   const out: WhisperrChannel[] = [];
   if (params.email) out.push({ type: "email", address: params.email, optedIn: true });
-  if (params.phone) out.push({ type: "sms", address: params.phone, optedIn: true });
+  if (params.phone) out.push({ type: "sms", address: params.phone });
   if (params.pushToken) out.push({ type: "push", address: params.pushToken, optedIn: true });
   return out.length ? out : undefined;
 }
