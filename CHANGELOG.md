@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 - 2026-10-23
+## 0.4.0 - 2026-10-23
 
 - New `whisperr.catalog` client for catalog push (whisperr-go catalog v2):
   `upsert(items)`, `delete(ids | items, deletedAt?)`, `beginSnapshot()`,

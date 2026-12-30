@@ -93,7 +93,7 @@ Every event carries these keys in `context`:
 | Key | Value |
 |---|---|
 | `sdk_name` | `whisperr-node` |
-| `sdk_version` | The SDK version, for example `0.3.0` |
+| `sdk_version` | The SDK version, for example `0.4.0` |
 | `app_version` | The `appVersion` option. Not set: no key. |
 
 A key that you pass in the `context` argument of `track()` wins over the SDK
